@@ -35,22 +35,18 @@ export class Webtables {
     await this.page.getByText('Submit').click()
   }
   async data_assertion(...userdata: Array<string>) {
-    const rows_data = await this.page.$$('.rt-td')
-    const testPromises = rows_data.map(async (row) => await row.textContent())
-    const testResults = await Promise.all(testPromises)
-    userdata.forEach((data) => {
-      expect(testResults).toContain(data)
-    })
+    for (const data of userdata) {
+      await expect(
+        this.page.getByRole('cell', {name: data, exact: true}).first()
+      ).toBeVisible()
+    }
   }
 
   async edit_button() {
-    const table = await this.page.locator('.rt-table')
-    const rows = await table.locator('.rt-tbody .rt-tr-group')
-    const match = rows.filter({
-      has: await this.page.locator('.rt-td'),
-      hasText: 'Alden',
-    })
-
-    await match.locator("[id^='edit']").click()
+    await this.page
+      .locator('tbody tr')
+      .filter({hasText: 'Alden'})
+      .locator("[id^='edit']")
+      .click()
   }
 }

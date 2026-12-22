@@ -10,9 +10,10 @@ export class dragAndDrop {
     await this.page.getByText('Droppable').click()
   }
   async draganddrop_operation() {
+    // the ui-* classes appear once the page is ready for dragging
     await this.page
-      .locator('#draggable')
-      .dragTo(this.page.locator("#simpleDropContainer > div[id='droppable']"))
+      .locator('#draggable.ui-draggable')
+      .dragTo(this.page.locator('#simpleDropContainer #droppable.ui-droppable'))
   }
   async successfully_dropped_assertions() {
     var txt = this.page.locator('.drop-box.ui-droppable.ui-state-highlight >p')
