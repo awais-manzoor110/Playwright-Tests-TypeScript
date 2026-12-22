@@ -1,31 +1,26 @@
-#  Test Cases with Playwright TypeScript
+# Playwright tests in TypeScript
 
-This repository contains assignment test cases implemented using Playwright and TypeScript. The tests are organized using the Page Object Model (POM) design pattern for better maintainability and readability.
+UI and API tests for [demoqa.com](https://demoqa.com), written with Playwright and TypeScript. The UI tests use the Page Object Model.
 
-## Setup and Usage:
+- `tests/ui-tests`: web tables, broken image, practice form, progress bar, tooltip, and drag and drop
+- `tests/api-tests`: Book Store API flows with valid and invalid data; usernames are generated with Faker
 
-**Prerequisites:** Ensure you have Node.js and npm (Node Package Manager) installed on your system.
+## Setup
 
-**Clone the Repository:** Clone this repository to your local machine using git clone https://github.com/awais-manzoor110/Playwright-Tests.git
+You need Node.js and npm.
 
-**Install Dependencies:** Navigate to the project directory and run npm install to install the necessary dependencies.
+```sh
+git clone https://github.com/awais-manzoor110/Playwright-Tests-TypeScript.git
+cd Playwright-Tests-TypeScript
+npm ci
+npx playwright install chromium
+```
 
-Install Playwrights: Navigate to the project directory and run
+## Run
 
-    npm init playwright@latest
+```sh
+npm run ui-tests
+npm run api-tests
+```
 
-**Configure Tests:** Open the configuration file (playwright.config.js) and update it with the required settings such as the browser type and other options.
-
-## Usage
-
-### Running UI Tests
-
-To run the UI tests, execute the following command:
-
-    npm run ui-tests
-
-### Running API Tests
-
-    npm run api-tests
-
-**_Note:_** Before running the API tests, please ensure you have updated the username and secondUsername values in the api-data file with appropriate values.
+To run against another address, set `BASE_URL`. Other settings are in `playwright.config.ts`.
