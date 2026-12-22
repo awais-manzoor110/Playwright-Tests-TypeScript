@@ -30,11 +30,7 @@ export class forms {
     await this.page.fill('#subjectsInput', subject, {force: true})
   }
   async hobbies_check(hobby: string) {
-    const check = await this.page.locator('.custom-checkbox').filter({
-      has: this.page.locator('.custom-control-label'),
-      hasText: hobby,
-    })
-    await check.locator("[type='checkbox']").first().check({force: true})
+    await this.page.getByLabel(hobby, {exact: true}).check()
   }
   async upload_image() {
     await this.page.setInputFiles('#uploadPicture', 'test-data/test-img.jpg')
